@@ -1,0 +1,59 @@
+backend:
+  name: git-gateway
+  branch: main
+
+media_folder: "uploads"
+public_folder: "/uploads"
+
+locale: "it"
+
+collections:
+  - name: "events"
+    label: "Eventi"
+    files:
+      - name: "events_data"
+        label: "Gestione Eventi"
+        file: "data/events.json"
+        format: "json"
+        fields:
+          - label: "Evento principale (banner)"
+            name: "featured"
+            widget: "object"
+            fields:
+              - { label: "Mostra/Nascondi evento principale", name: "visible", widget: "boolean", default: true }
+              - { label: "Titolo grande", name: "title", widget: "string" }
+              - { label: "Data (scritta)", name: "subtitle", widget: "string", hint: "Esempio: Sabato 10 Agosto" }
+              - { label: "Orario", name: "time", widget: "string", required: false, hint: "Esempio: Start 18:00" }
+              - { label: "Prezzo", name: "price", widget: "string", required: false, hint: "Esempio: Ingresso 20€" }
+              - { label: "DJ / Info", name: "dj", widget: "string", required: false, hint: "Esempio: DJ Set: Mario" }
+              - { label: "Immagine di sfondo (carica qui)", name: "image", widget: "image", required: false }
+              - { label: "Descrizione breve", name: "desc", widget: "text", required: false }
+              - { label: "Testo pulsante WhatsApp", name: "ctaLabel", widget: "string", required: false, hint: "Esempio: Info & Prenota" }
+              - { label: "Messaggio WhatsApp (automatico)", name: "whatsappText", widget: "string", required: false, hint: "Esempio: Info Pool Party - Ke’e Beach" }
+              - { label: "Telefono (per CHIAMATA)", name: "phone", widget: "string", required: false, hint: "Esempio: +393288474930" }
+
+          - label: "Eventi settimanali"
+            name: "weekly"
+            widget: "list"
+            summary: "{{fields.day}} — {{fields.title}}"
+            fields:
+              - { label: "Mostra/Nascondi", name: "visible", widget: "boolean", default: true }
+              - { label: "Giorno (Venerdì/Sabato/Domenica)", name: "day", widget: "string" }
+              - { label: "Titolo", name: "title", widget: "string" }
+              - { label: "Orario", name: "time", widget: "string", required: false }
+              - { label: "Prezzo", name: "price", widget: "string", required: false }
+              - { label: "Descrizione", name: "desc", widget: "text", required: false }
+              - { label: "Messaggio WhatsApp", name: "whatsappText", widget: "string", required: false }
+
+          - label: "Eventi speciali (aggiungi quando vuoi)"
+            name: "extra"
+            widget: "list"
+            summary: "{{fields.day}} — {{fields.title}}"
+            fields:
+              - { label: "Mostra/Nascondi", name: "visible", widget: "boolean", default: true }
+              - { label: "Data (scritta)", name: "day", widget: "string", hint: "Esempio: 15 Agosto / Ferragosto" }
+              - { label: "Titolo", name: "title", widget: "string" }
+              - { label: "Orario", name: "time", widget: "string", required: false }
+              - { label: "Prezzo", name: "price", widget: "string", required: false }
+              - { label: "Descrizione", name: "desc", widget: "text", required: false }
+              - { label: "Messaggio WhatsApp", name: "whatsappText", widget: "string", required: false }

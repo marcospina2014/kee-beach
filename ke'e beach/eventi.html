@@ -1,0 +1,500 @@
+<!doctype html>
+<html lang="it">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Eventi – Ke’e Beach</title>
+
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@500;600;700;800&display=swap" rel="stylesheet">
+
+  <style>
+    :root{
+      --blue:#0B3BFF; --blue-2:#0A2DC0; --yellow:#FFD43B; --red:#FF2D2D;
+      --ink:#0B1220; --muted:#5B6477; --bg:#F7F8FB; --card:#FFFFFF; --stroke:rgba(15,23,42,.10);
+      --radius:18px; --shadow: 0 10px 28px rgba(2,6,23,.10); --shadow-soft: 0 6px 18px rgba(2,6,23,.08);
+    }
+    *{ box-sizing:border-box; }
+    body{
+      margin:0;
+      font-family:"Montserrat", system-ui, -apple-system, Segoe UI, Roboto, Arial, sans-serif;
+      color:var(--ink);
+      background: linear-gradient(180deg, #ffffff 0%, var(--bg) 100%);
+    }
+    a{ color:inherit; text-decoration:none; }
+    img{ max-width:100%; display:block; }
+    .container{ width:min(980px, calc(100% - 32px)); margin-inline:auto; }
+
+    header{
+      position:sticky; top:0; z-index:50;
+      background:rgba(255,255,255,.88);
+      backdrop-filter: blur(10px);
+      border-bottom:1px solid var(--stroke);
+    }
+    .topbar{
+      display:flex; align-items:center; justify-content:space-between;
+      gap:12px; padding:10px 0;
+    }
+    .logo-img{ height:44px; width:auto; max-width:220px; object-fit:contain; }
+
+    nav{ display:flex; align-items:center; gap:8px; flex-wrap:wrap; justify-content:center; }
+    .navlink{ padding:10px 12px; border-radius:12px; font-weight:900; font-size:14px; }
+    .navlink:hover{ background:rgba(2,6,23,.04); }
+
+    .btn{
+      display:inline-flex; align-items:center; justify-content:center;
+      padding:12px 14px; border-radius:16px;
+      border:1px solid var(--stroke);
+      background:rgba(255,255,255,.75);
+      font-weight:900; min-height:44px;
+      box-shadow: var(--shadow-soft);
+      white-space:nowrap;
+    }
+    .btn-primary{
+      background: linear-gradient(135deg, rgba(11,59,255,.88), rgba(10,45,192,.88));
+      color:#fff; border-color: rgba(255,255,255,.18);
+      box-shadow: 0 10px 20px rgba(11,59,255,.18);
+    }
+    .btn-accent{
+      background: linear-gradient(135deg, var(--yellow), #FFB800);
+      color:#1b1b1b; border-color: rgba(0,0,0,.08);
+    }
+
+    main{ padding:18px 0 60px; 
+    background: linear-gradient(180deg, #477aa7 0%, var(--bg) 100%);
+    }
+
+    .card{
+      background:var(--card);
+      border:1px solid var(--stroke);
+      border-radius: var(--radius);
+      box-shadow: var(--shadow);
+      padding:16px;
+      margin-top:12px;
+    }
+    h1{ margin:0; font-size:26px; letter-spacing:-.2px; }
+    .small{ color:var(--muted); font-size:13px; line-height:1.6; margin-top:10px; }
+
+    /* ===== Featured banner ===== */
+    .featured{
+      margin-top:12px;
+      border-radius: calc(var(--radius) + 6px);
+      overflow:hidden;
+      border:1px solid rgba(15,23,42,.10);
+      box-shadow: 0 16px 34px rgba(2,6,23,.14);
+      position:relative;
+      min-height: 260px;
+      background:#0b1220;
+    }
+    .featured-bg{
+      position:absolute; inset:0;
+      background-size:cover;
+      background-position:center;
+      filter: saturate(1.05) contrast(1.02);
+      transform: scale(1.02);
+    }
+    .featured-overlay{
+      position:absolute; inset:0;
+      background:
+        linear-gradient(90deg, rgba(2,6,23,.82) 0%, rgba(2,6,23,.55) 55%, rgba(2,6,23,.30) 100%),
+        radial-gradient(80% 120% at 20% 10%, rgba(11,59,255,.25) 0%, rgba(0,0,0,0) 60%);
+    }
+    .featured-content{
+      position:relative;
+      padding:18px;
+      display:grid;
+      grid-template-columns: 1.1fr .9fr;
+      gap:16px;
+      color:#fff;
+    }
+    .featured-kicker{
+      display:inline-flex;
+      align-items:center;
+      gap:10px;
+      padding:10px 12px;
+      border-radius:999px;
+      background: rgba(255,255,255,.14);
+      border:1px solid rgba(255,255,255,.18);
+      font-weight:900;
+      width:fit-content;
+      margin-bottom:10px;
+    }
+    .featured-title{
+      margin:0;
+      font-size: clamp(26px, 5vw, 42px);
+      letter-spacing:-.4px;
+      line-height:1.02;
+    }
+    .featured-sub{
+      margin:10px 0 0;
+      color: rgba(255,255,255,.90);
+      line-height:1.5;
+      font-size:16px;
+      max-width: 60ch;
+    }
+    .meta{
+      display:flex;
+      flex-wrap:wrap;
+      gap:10px;
+      margin-top:12px;
+    }
+    .pill{
+      display:inline-flex;
+      align-items:center;
+      gap:8px;
+      padding:10px 12px;
+      border-radius:999px;
+      background: rgba(255,255,255,.14);
+      border:1px solid rgba(255,255,255,.18);
+      font-weight:900;
+      font-size:13px;
+    }
+    .featured-cta{
+      display:flex;
+      flex-direction:column;
+      gap:10px;
+      justify-content:flex-end;
+    }
+    .featured-cta .btn{ box-shadow:none; border-color: rgba(255,255,255,.18); }
+    .featured-cta .btn-primary{ box-shadow: 0 14px 26px rgba(11,59,255,.22); }
+
+    /* ===== Event cards ===== */
+    .grid{
+      display:grid;
+      grid-template-columns: 1fr 1fr;
+      gap:12px;
+      margin-top:12px;
+    }
+    .event-card{
+      background:var(--card);
+      border:1px solid var(--stroke);
+      border-radius: var(--radius);
+      box-shadow: var(--shadow-soft);
+      padding:16px;
+    }
+    .badge{
+      display:inline-flex;
+      align-items:center;
+      gap:10px;
+      padding:10px 12px;
+      border-radius:999px;
+      background: rgba(11,59,255,.08);
+      color: var(--blue-2);
+      font-weight:900;
+      font-size:13px;
+      width:fit-content;
+    }
+    .event-title{ margin:10px 0 0; font-size:18px; letter-spacing:-.2px; }
+    .event-desc{ margin:8px 0 0; color:var(--muted); line-height:1.55; }
+    .actions{ display:flex; flex-wrap:wrap; gap:10px; margin-top:12px; }
+
+    @media (max-width: 860px){
+      nav{ display:none; }
+      .grid{ grid-template-columns:1fr; }
+      .featured-content{ grid-template-columns: 1fr; }
+    }
+
+    /* Loading spinner */
+.loading-card{
+  display:flex;
+  align-items:center;
+  justify-content:space-between;
+  gap:14px;
+}
+.spinner{
+  width:28px;
+  height:28px;
+  border-radius:999px;
+  border:3px solid rgba(11,18,32,.15);
+  border-top-color: rgba(11,59,255,.85);
+  animation: spin .8s linear infinite;
+  flex: 0 0 auto;
+}
+@keyframes spin{ to{ transform: rotate(360deg); } }
+.loading-text{
+  color: var(--muted);
+  font-weight:800;
+  font-size:14px;
+}
+
+  </style>
+</head>
+
+<body>
+  <header>
+    <div class="container">
+      <div class="topbar">
+        <a href="index.html" aria-label="Torna alla Home">
+          <img src="logo.png" alt="Ke’e Beach" class="logo-img">
+        </a>
+
+        <nav aria-label="Navigazione">
+          <a class="navlink" href="index.html">Home</a>
+          <a class="navlink" href="ristorante.html">Ristorante</a>
+          <a class="navlink" href="feste.html">Feste Private</a>
+          <a class="navlink" href="#galleria">Galleria</a>
+        </nav>
+
+        <a class="btn btn-primary" href="index.html#contatti">Contattaci</a>
+      </div>
+    </div>
+  </header>
+
+  <main>
+    <div class="container">
+      <div class="card">
+        <h1>Eventi</h1>
+        <div class="small">Tutti gli eventi del Ke'e beach</div>
+      </div>
+
+      <!-- FEATURED (banner) -->
+      <section id="featuredWrap"></section>
+
+      <!-- LOADER -->
+      <div class="card loading-card" id="loadingEvents">
+        <div>
+          <div style="font-weight:900;">Caricamento eventi…</div>
+          <div class="loading-text">Attendi un momento.</div>
+        </div>
+        <div class="spinner" aria-label="Caricamento"></div>
+      </div>
+
+
+      <!-- SETTIMANALI -->
+      <div class="card">
+        <h2 style="margin:0; font-size:18px;">Eventi settimanali</h2>
+        <div class="small" style="margin-top:8px;">Venerdì • Sabato • Domenica</div>
+      </div>
+      <div class="grid" id="weeklyGrid"></div>
+
+      <!-- EXTRA -->
+      <div class="card" id="extraHead" style="display:none;">
+        <h2 style="margin:0; font-size:18px;">Eventi speciali</h2>
+        <div class="small" style="margin-top:8px;">Eventi extra oltre ai settimanali.</div>
+      </div>
+      <div class="grid" id="extraGrid"></div>
+
+      <!-- Galleria -->
+      <section id="galleria" class="card">
+        <h2 style="margin:0; font-size:18px;">Galleria</h2>
+        <div class="small">Puoi mettere qui le foto degli eventi (come già stai facendo col carosello).</div>
+      </section>
+    </div>
+  </main>
+
+  <script>
+    // ==========================================================
+    // 1) URL DEL TUO GOOGLE APPS SCRIPT (NON TOCCARE ALTRO)
+    // ==========================================================
+    const EVENTS_URL = "/data/events.json";
+
+
+    // ==========================================================
+    // 2) FALLBACK (se il foglio è vuoto o c'è un errore)
+    // ==========================================================
+    const FALLBACK_DATA = {
+      featured: {
+        visible: true,
+        title: "POOL PARTY",
+        subtitle: "Sabato 10 Agosto",
+        time: "Start 18:00",
+        price: "Ingresso 20€",
+        dj: "DJ Set: [NOME DJ]",
+        image: "evento-featured.jpg",
+        desc: "Piscina, cocktail, musica e tramonto sul mare. Prenota ora.",
+        ctaLabel: "Info & Prenota",
+        whatsappText: "Info Pool Party - Ke’e Beach",
+        phone: "+393288474930"
+      },
+      weekly: [
+        { visible:true, day:"Venerdì", title:"Gippsland con Maurizio Maffei", time:"20:30", price:"Menù fisso 25€", desc:"DJ set • Menù fisso • Prenotazioni al contatto ristorazione." },
+        { visible:true, day:"Sabato", title:"Serata con musica e DJ set", time:"22:00", price:"", desc:"Musica e DJ set • Prenotazioni al contatto ristorazione." },
+        { visible:true, day:"Domenica", title:"Pranzo sul mare", time:"13:00", price:"", desc:"Ristorante aperto • Pranzo sul mare • Prenotazioni al contatto ristorazione." }
+      ],
+      extra: []
+    };
+
+    // ==========================================================
+    // 3) CARICA DATI DAL FOGLIO (featured/weekly/extra)
+    // ==========================================================
+    async function loadEvents(){
+  const CACHE_KEY = "kee_events_cache_v1";
+  const CACHE_TTL_MS = 60 * 1000; // 60 secondi
+
+  try{
+    const cachedRaw = sessionStorage.getItem(CACHE_KEY);
+    if(cachedRaw){
+      const cached = JSON.parse(cachedRaw);
+      if(Date.now() - cached.time < CACHE_TTL_MS){
+        return cached.data;
+      }
+    }
+  }catch{}
+
+  try{
+    const res = await fetch(EVENTS_URL, { cache: "no-store" });
+    if(!res.ok) throw new Error("HTTP " + res.status);
+    const data = await res.json();
+
+    const out = {
+      featured: data.featured || {},
+      weekly: Array.isArray(data.weekly) ? data.weekly : [],
+      extra: Array.isArray(data.extra) ? data.extra : []
+    };
+
+    try{
+      sessionStorage.setItem(CACHE_KEY, JSON.stringify({ time: Date.now(), data: out }));
+    }catch{}
+
+    return out;
+  }catch(err){
+    console.warn("Uso fallback eventi:", err);
+    return FALLBACK_DATA;
+  }
+}
+
+
+    // ====== contatti / whatsapp ======
+    const WHATSAPP_NUMBER = "393288474930";
+    function waUrl(message){
+      return "https://api.whatsapp.com/send?phone=" + WHATSAPP_NUMBER +
+             "&text=" + encodeURIComponent(message);
+    }
+
+    function isIsoDateString(v){
+  return typeof v === "string" && /^\d{4}-\d{2}-\d{2}T/.test(v);
+}
+
+function formatDateIT(value){
+  // Se arriva "2026-08-09T22:00:00.000Z" => "Sab 9 Ago"
+  try{
+    const d = (value instanceof Date) ? value : new Date(value);
+    if (isNaN(d.getTime())) return String(value);
+
+    return new Intl.DateTimeFormat("it-IT", {
+      weekday: "short",
+      day: "numeric",
+      month: "short"
+    }).format(d);
+  }catch{
+    return String(value);
+  }
+}
+
+function niceSubtitle(subtitle){
+  // Se subtitle è ISO, lo formatta, altrimenti lascia com'è
+  if (subtitle instanceof Date) return formatDateIT(subtitle);
+  if (isIsoDateString(subtitle)) return formatDateIT(subtitle);
+  return subtitle;
+}
+
+
+    // ====== render featured banner ======
+    function renderFeatured(featured){
+      const wrap = document.getElementById("featuredWrap");
+      wrap.innerHTML = "";
+      if(!featured || featured.visible === false) return;
+
+      const phone = featured.phone || "+393288474930";
+      const msg = featured.whatsappText || ("Info evento - Ke’e Beach");
+
+      wrap.innerHTML = `
+        <div class="featured" aria-label="Evento principale">
+          <div class="featured-bg" style="background-image:url('${featured.image || ""}')"></div>
+          <div class="featured-overlay"></div>
+
+          <div class="featured-content">
+            <div>
+              <div class="featured-kicker">Evento principale</div>
+              <h2 class="featured-title">${featured.title || ""}</h2>
+              <div class="meta">
+                ${featured.subtitle ? `<div class="pill">📅 ${niceSubtitle(featured.subtitle)}</div>` : ""}
+                ${featured.time ? `<div class="pill">🕒 ${featured.time}</div>` : ""}
+                ${featured.price ? `<div class="pill">💶 ${featured.price}</div>` : ""}
+                ${featured.dj ? `<div class="pill">🎧 ${featured.dj}</div>` : ""}
+              </div>
+              ${featured.desc ? `<p class="featured-sub">${featured.desc}</p>` : ""}
+            </div>
+
+            <div class="featured-cta">
+              <a class="btn btn-primary" href="tel:${phone}">Chiama</a>
+              <a class="btn btn-accent" target="_blank" rel="noopener" href="${waUrl(msg)}">
+                ${featured.ctaLabel || "WhatsApp"}
+              </a>
+            </div>
+          </div>
+        </div>
+      `;
+    }
+
+    function renderCard(item, badgeText){
+      const msg = item.whatsappText || ("Info " + (badgeText || "evento") + " - Ke’e Beach");
+      return `
+        <div class="event-card">
+          <div class="badge">${badgeText}</div>
+          <h3 class="event-title">${item.title || ""}</h3>
+          <div class="meta" style="margin-top:10px;">
+            ${item.time ? `<div class="pill">🕒 ${item.time}</div>` : ""}
+            ${item.price ? `<div class="pill">💶 ${item.price}</div>` : ""}
+          </div>
+          <p class="event-desc">${item.desc || ""}</p>
+          <div class="actions">
+            <a class="btn btn-primary" href="tel:+393288474930">Chiama</a>
+            <a class="btn btn-accent" target="_blank" rel="noopener" href="${waUrl(msg)}">WhatsApp</a>
+          </div>
+        </div>
+      `;
+    }
+
+    function renderWeekly(list){
+      const grid = document.getElementById("weeklyGrid");
+      grid.innerHTML = "";
+      (list || []).filter(x => x.visible !== false).forEach(ev => {
+        grid.insertAdjacentHTML("beforeend", renderCard(ev, ev.day || "Evento"));
+      });
+    }
+
+    function renderExtra(list){
+      const head = document.getElementById("extraHead");
+      const grid = document.getElementById("extraGrid");
+      grid.innerHTML = "";
+
+      const visible = (list || []).filter(x => x.visible !== false);
+      if(visible.length === 0){
+        head.style.display = "none";
+        return;
+      }
+      head.style.display = "block";
+      visible.forEach(ev => {
+        grid.insertAdjacentHTML("beforeend", renderCard(ev, ev.day || "Speciale"));
+      });
+    }
+
+    // START: carica dal foglio e renderizza
+    (async () => {
+  const loader = document.getElementById("loadingEvents");
+
+  try{
+    const data = await loadEvents();
+
+    // nascondi loader
+    if(loader) loader.style.display = "none";
+
+    // renderizza
+    renderFeatured(data.featured);
+    renderWeekly(data.weekly);
+    renderExtra(data.extra);
+  }catch(e){
+    // se succede qualcosa, mostri fallback e togli loader
+    if(loader) loader.style.display = "none";
+
+    renderFeatured(FALLBACK_DATA.featured);
+    renderWeekly(FALLBACK_DATA.weekly);
+    renderExtra(FALLBACK_DATA.extra);
+  }
+})();
+
+  </script>
+</body>
+</html>

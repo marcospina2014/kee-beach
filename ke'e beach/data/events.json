@@ -1,0 +1,45 @@
+{
+  "featured": {
+    "visible": true,
+    "title": "POOL PARTY",
+    "subtitle": "Sabato 10 Agosto",
+    "time": "Start 18:00",
+    "price": "Ingresso 20€",
+    "dj": "DJ Set: Mario",
+    "image": "",
+    "desc": "Piscina, cocktail e musica al tramonto.",
+    "ctaLabel": "Info & Prenota",
+    "whatsappText": "Info Pool Party - Ke’e Beach",
+    "phone": "+393288474930"
+  },
+  "weekly": [
+    {
+      "visible": true,
+      "day": "Venerdì",
+      "title": "Gippsland con Maurizio Maffei",
+      "time": "20:30",
+      "price": "Menù fisso 25€",
+      "desc": "DJ set • Menù fisso • Prenotazioni al contatto ristorazione.",
+      "whatsappText": "Info Venerdì - Ke’e Beach"
+    },
+    {
+      "visible": true,
+      "day": "Sabato",
+      "title": "Serata con musica e DJ set",
+      "time": "22:00",
+      "price": "",
+      "desc": "Musica e DJ set • Prenotazioni al contatto ristorazione.",
+      "whatsappText": "Info Sabato - Ke’e Beach"
+    },
+    {
+      "visible": true,
+      "day": "Domenica",
+      "title": "Pranzo sul mare",
+      "time": "13:00",
+      "price": "",
+      "desc": "Ristorante aperto • Pranzo sul mare • Prenotazioni al contatto ristorazione.",
+      "whatsappText": "Info Domenica - Ke’e Beach"
+    }
+  ],
+  "extra": []
+}

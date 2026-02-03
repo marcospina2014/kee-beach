@@ -1,0 +1,872 @@
+<!doctype html>
+<html lang="it">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <meta name="description" content="Ke’e Beach - Stabilimento balneare, ristorante sul mare, eventi e feste private a Pontecagnano." />
+  <title>Ke’e Beach – la spiaggia</title>
+
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@500;600;700;800&display=swap" rel="stylesheet">
+
+  <style>
+    :root{
+      --blue:#0B3BFF;
+      --blue-2:#0A2DC0;
+      --yellow:#FFD43B;
+      --red:#FF2D2D;
+
+      --ink:#0B1220;
+      --muted:#5B6477;
+      --bg:#F7F8FB;
+      --card:#FFFFFF;
+      --stroke:rgba(15,23,42,.10);
+
+      --radius:18px;
+      --shadow: 0 10px 28px rgba(2,6,23,.10);
+      --shadow-soft: 0 6px 18px rgba(2,6,23,.08);
+    }
+
+    *{ box-sizing:border-box; }
+    html,body{ height:100%; }
+    body{
+      margin:0;
+      font-family:"Montserrat", system-ui, -apple-system, Segoe UI, Roboto, Arial, sans-serif;
+      color:var(--ink);
+      background: linear-gradient(180deg, #ffffff 0%, var(--bg) 100%);
+      -webkit-font-smoothing: antialiased;
+      -moz-osx-font-smoothing: grayscale;
+    }
+    a{ color:inherit; text-decoration:none; }
+    img{ max-width:100%; display:block; }
+    .container{ width:min(1120px, calc(100% - 32px)); margin-inline:auto; }
+
+    /* Header */
+    header{
+      position:sticky; top:0; z-index:50;
+      background:#ffffff;
+      backdrop-filter: blur(10px);
+      border-bottom:3px solid var(--stroke);
+    }
+    .topbar{
+      display:flex; align-items:center; justify-content:space-between;
+      padding:10px 0;
+      gap:12px;
+    }
+
+    .brand{
+  display:flex;
+  align-items:center;
+  gap:10px;
+  /* il logo non deve essere schiacciato */
+  flex: 0 0 auto;
+  max-width: 220px; /* controlla quanto spazio può prendere */
+}
+
+.logo-img{
+  height:44px;
+  width:auto;          /* IMPORTANTISSIMO: niente distorsione */
+  max-width:220px;     /* logo lungo ma limitato */
+  object-fit:contain;
+}
+
+/* CTA header: compatta e sempre a destra */
+.cta-book{
+  padding: 8px 10px;     /* più piccola */
+  min-height: 38px;      /* più compatta */
+  border-radius: 12px;
+  font-size: 13px;
+  font-weight: 900;
+  line-height: 1.1;
+  white-space: nowrap;   /* non va a capo */
+  margin-left: auto;     /* la spinge a destra */
+}
+
+
+    .logo-img-menu{
+      width:50%;
+      height:44px;
+    }
+
+    /* Menu desktop */
+    nav{
+      display:flex; align-items:center; gap:8px;
+      justify-content:center;
+    }
+
+    .navlink{
+      padding:10px 12px;
+      border-radius:12px;
+      font-weight:800;
+      font-size:14px;
+      color:var(--ink);
+      white-space:nowrap;
+    }
+    .navlink:hover{ background:rgba(2,6,23,.04); }
+
+    /* CTA meno invasiva */
+    .btn{
+      display:inline-flex; align-items:center; justify-content:center;
+      gap:10px;
+      padding:12px 14px;
+      border-radius:14px;
+      border:1px solid var(--stroke);
+      background:rgba(255,255,255,.72);
+      backdrop-filter: blur(8px);
+      font-weight:800;
+      letter-spacing:.2px;
+      min-height:44px;
+    }
+    .btn:hover{ transform: translateY(-1px); }
+    .btn:active{ transform: translateY(0px); }
+
+    .btn-primary{
+      background: linear-gradient(135deg, rgba(11,59,255,.92), rgba(10,45,192,.92));
+      color:#fff;
+      border-color: rgba(255,255,255,.18);
+      box-shadow: 0 12px 26px rgba(11,59,255,.18);
+    }
+
+    .btn-altodestra{
+      background: linear-gradient(135deg, rgba(255, 202, 11, 0.92), rgba(192, 134, 10, 0.92));
+      color:#ffffff;
+      border-color: rgba(255, 255, 255, 0.681);
+      border:1px solid #ffd56a;
+      box-shadow: 0 12px 26px rgba(255, 182, 11, 0.18);
+    }
+
+    /* Hamburger (mobile) */
+    .hamburger{
+      display:none;
+      width:44px; height:44px;
+      border-radius:14px;
+      border:1px solid var(--stroke);
+      background:rgba(255,255,255,.72);
+      backdrop-filter: blur(8px);
+      align-items:center; justify-content:center;
+      cursor:pointer;
+    }
+    .hamburger span{
+      width:18px; height:2px; background:var(--ink);
+      display:block; position:relative;
+    }
+    .hamburger span:before,
+    .hamburger span:after{
+      content:"";
+      position:absolute; left:0;
+      width:18px; height:2px; background:var(--ink);
+    }
+    .hamburger span:before{ top:-6px; }
+    .hamburger span:after{ top:6px; }
+
+    /* Drawer menu mobile */
+    .drawer{
+      position:fixed; inset:0;
+      background:rgba(2,6,23,.38);
+      display:none;
+      z-index:80;
+    }
+    .drawer.open{ display:block; }
+    .drawer-panel{
+      position:absolute; right:0; top:0; height:100%;
+      width:min(360px, 88vw);
+      background:rgba(255,255,255,.96);
+      backdrop-filter: blur(10px);
+      border-left:1px solid rgba(15,23,42,.10);
+      padding:14px;
+      display:flex;
+      flex-direction:column;
+      gap:10px;
+    }
+    .drawer-head{
+      display:flex; align-items:center; justify-content:space-between;
+      gap:10px;
+      padding-bottom:10px;
+      border-bottom:1px solid rgba(15,23,42,.10);
+    }
+    .drawer-close{
+      width:44px; height:44px;
+      border-radius:14px;
+      border:1px solid rgba(15,23,42,.10);
+      background:#fff;
+      cursor:pointer;
+      font-weight:900;
+    }
+    .drawer a{
+      padding:14px 14px;
+      border-radius:14px;
+      border:1px solid rgba(15,23,42,.10);
+      background:#fff;
+      font-weight:900;
+    }
+
+    /* Hero */
+    main{ padding-bottom:64px;
+    background: linear-gradient(180deg, #ffd56a 0%, var(--bg) 100%); }
+    .hero{ padding:18px 0 10px; }
+    .hero-grid{
+      display:grid;
+      grid-template-columns: 1.2fr .8fr;
+      gap:18px;
+      align-items:stretch;
+    }
+    .hero-card{
+      background:var(--card);
+      border:1px solid var(--stroke);
+      border-radius: var(--radius);
+      box-shadow: var(--shadow);
+      overflow:hidden;
+    }
+    .hero-media{
+      position:relative;
+      height: clamp(220px, 42vw, 420px);
+      background:#dfe6ff;
+    }
+    .hero-media img{
+      width:100%; height:100%; object-fit:cover;
+      filter: saturate(1.05) contrast(1.03);
+    }
+    .hero-badge{
+      position:absolute; left:14px; top:14px;
+      padding:10px 12px;
+      border-radius: 999px;
+      background: rgba(255,255,255,.92);
+      border:1px solid rgba(2,6,23,.10);
+      font-weight:900;
+      display:inline-flex; gap:10px; align-items:center;
+    }
+
+    .chiuso{
+      width:10px; height:10px; border-radius:999px;
+      background: var(--red);
+      box-shadow: 0 0 0 4px rgba(153, 1, 1, 0.25);
+    }
+
+    .aperto{
+      width:10px; height:10px; border-radius:999px;
+      background: var(--yellow);
+      box-shadow: 0 0 0 4px rgba(255,212,59,.25);
+    }
+    .hero-content{ padding:18px 18px 16px; }
+
+    .kicker{
+      display:inline-flex; align-items:center; gap:10px;
+      font-weight:900; font-size:13px;
+      color: var(--blue-2);
+      background: rgba(11,59,255,.08);
+      padding:10px 12px;
+      border-radius: 999px;
+    }
+    .title{
+      margin:14px 0 10px;
+      font-size: clamp(26px, 4vw, 40px);
+      line-height:1.05;
+      letter-spacing:-.3px;
+    }
+    .subtitle{
+      margin:0;
+      color: var(--muted);
+      font-size: 16px;
+      line-height:1.55;
+      max-width: 60ch;
+    }
+
+    /* Sezioni */
+    section{ padding: 18px 0; }
+    .section-head{
+      display:flex; align-items:flex-end; justify-content:space-between;
+      gap:12px; margin-bottom:12px;
+    }
+    .section-head h2{ margin:0; font-size: 22px; letter-spacing:-.2px; }
+    .section-head p{ margin:0; color:var(--muted); font-size: 14px; }
+
+    .card{
+      background:var(--card);
+      border:1px solid var(--stroke);
+      border-radius: var(--radius);
+      box-shadow: var(--shadow-soft);
+      padding:16px;
+    }
+    .grid-2{
+      display:grid;
+      grid-template-columns: 1fr 1fr;
+      gap:12px;
+    }
+    .list{
+      margin:0;
+      padding-left: 18px;
+      color: var(--muted);
+      line-height: 1.7;
+      font-size: 15px;
+    }
+
+    /* INFO RAPIDE: pulita, senza “pill” e senza sito ufficiale */
+    .info-links{
+      display:flex; flex-wrap:wrap; gap:10px;
+      margin-top: 12px;
+    }
+    .info-links .btn{ box-shadow:none; background:#fff; }
+
+    .small{
+      color: var(--muted);
+      font-size: 13px;
+      line-height: 1.6;
+      margin: 12px 0 0;
+    }
+
+    /* CONTATTI */
+    .contacts-grid{
+      display:grid;
+      grid-template-columns: repeat(5, 1fr);
+      gap:12px;
+    }
+    .contact-card{
+      background:var(--card);
+      border:1px solid var(--stroke);
+      border-radius: var(--radius);
+      box-shadow: var(--shadow-soft);
+      padding:16px;
+      display:flex;
+      flex-direction:column;
+      gap:10px;
+      min-height: 140px;
+    }
+    .contact-card h3{
+      margin:0;
+      font-size:16px;
+      letter-spacing:-.2px;
+    }
+    .contact-card p{
+      margin:0;
+      color:var(--muted);
+      font-size:14px;
+      line-height:1.45;
+    }
+    .stack{
+      display:flex; flex-direction:column; gap:10px;
+      margin-top:auto;
+    }
+    .btn-yellow{
+      background: linear-gradient(135deg, var(--yellow), #FFB800);
+      color:#1b1b1b;
+      border-color: rgba(0,0,0,.08);
+    }
+    .btn-red{
+      background: linear-gradient(135deg, var(--red), #D00000);
+      color:#fff;
+      border-color: rgba(255,255,255,.18);
+    }
+    .btn-ghost{
+      background:#fff;
+      box-shadow:none;
+    }
+
+    /* FOTO: carosello */
+    .carousel{
+      position:relative;
+      border-radius: var(--radius);
+      overflow:hidden;
+      border:1px solid var(--stroke);
+      box-shadow: var(--shadow-soft);
+      background:#e9eeff;
+      margin-inline:auto;
+      width:min(820px, 100%);
+    }
+    .carousel-track{
+      display:flex;
+      transition: transform .35s ease;
+      will-change: transform;
+    }
+    .carousel-slide{
+      min-width:100%;
+      height: clamp(240px, 42vw, 420px);
+      display:flex;
+      align-items:center;
+      justify-content:center;
+      background:#e9eeff;
+    }
+    .carousel-slide img{
+      width:100%;
+      height:100%;
+      object-fit:cover;
+    }
+    .carousel-controls{
+      position:absolute;
+      inset: 0;
+      display:flex;
+      align-items:center;
+      justify-content:space-between;
+      pointer-events:none;
+      padding: 0 10px;
+    }
+    .carbtn{
+      pointer-events:auto;
+      width:44px; height:44px;
+      border-radius:14px;
+      border:1px solid rgba(255,255,255,.30);
+      background: rgba(2,6,23,.28);
+      color:#fff;
+      font-weight:900;
+      cursor:pointer;
+      backdrop-filter: blur(8px);
+    }
+    .dots{
+      display:flex; gap:8px;
+      justify-content:center;
+      margin-top: 12px;
+    }
+    .dotbtn{
+      width:10px; height:10px; border-radius:999px;
+      border:0;
+      background: rgba(2,6,23,.20);
+      cursor:pointer;
+    }
+    .dotbtn.active{ background: rgba(11,59,255,.85); }
+
+    /* Footer: centrato, senza link utili */
+    footer{
+      margin-top: 18px;
+      padding: 24px 0 40px;
+      border-top:1px solid var(--stroke);
+      background: rgba(255,255,255,.75);
+    }
+    .footer-center{
+      display:flex;
+      flex-direction:column;
+      align-items:center;
+      text-align:center;
+      gap:10px;
+    }
+
+    /* Torna su: poco visibile */
+    .to-top{
+      margin-top: 10px;
+      font-weight:800;
+      font-size: 13px;
+      color: rgba(11,18,32,.60);
+      border:1px solid rgba(15,23,42,.10);
+      background:rgba(255,255,255,.55);
+      padding:10px 12px;
+      border-radius: 999px;
+      cursor:pointer;
+    }
+    .to-top:hover{ color: rgba(11,18,32,.85); }
+
+    /* Responsive */
+    @media (max-width: 980px){
+      .hero-grid{ grid-template-columns: 1fr; }
+      .contacts-grid{ grid-template-columns: 1fr 1fr; }
+    }
+    @media (max-width: 760px){
+      nav{ display:none; }
+      .hamburger{ display:flex; }
+      .contacts-grid{ grid-template-columns: 1fr; }
+      .btn-primary{ padding:10px 12px; } /* prenota ora meno grosso su telefono */
+      .cta-book{
+  padding: 7px 9px;
+  min-height: 36px;
+  font-size: 12px;
+}
+.logo-img{
+  height:40px;
+  max-width: 190px;
+}
+    }
+  </style>
+</head>
+
+<body>
+  <header id="top">
+    <div class="container">
+      <div class="topbar">
+
+        <!-- SOLO LOGO -->
+        <a class="brand" href="#top" aria-label="Torna in alto">
+          <img src="logo.png" alt="Ke’e Beach" class="logo-img">
+        </a>
+
+        <!-- Menu Desktop -->
+        <nav aria-label="Navigazione principale">
+          <a class="navlink" href="ristorante.html">Ristorante</a>
+          <a class="navlink" href="eventi.html">Eventi</a>
+          <a class="navlink" href="feste.html">Feste Private</a>
+          <a class="navlink" href="#servizi">Servizi</a>
+          <a class="navlink" href="#foto">Galleria</a>
+          <a class="navlink" href="#contatti">Contatti</a>
+        </nav>
+
+        <div style="display:flex; align-items:center; gap:10px;">
+          <!-- CTA meno invasiva -->
+        <a class="btn btn-altodestra cta-book"
+          href="https://widget.spiagge.it/stabilimenti-balneari/prenotazione/it-sa-84098-kee-beach/insertPeriod"
+          target="_blank" rel="noopener">
+          Prenota 
+          Ombrellone
+        </a>
+
+          <!-- Hamburger Mobile -->
+            <button class="hamburger" type="button" aria-label="Apri menu" id="openMenu">☰</button>
+
+            <span></span>
+        </div>
+
+      </div>
+    </div>
+  </header>
+
+  <!-- Drawer menu (mobile) -->
+  <div class="drawer" id="drawer" aria-hidden="true">
+    <div class="drawer-panel" role="dialog" aria-label="Menu">
+      <div class="drawer-head">
+        
+        <button class="drawer-close" id="closeMenu" aria-label="Chiudi menu">✕</button>
+      </div>
+      <a href="ristorante.html" class="mnav">Ristorante</a>
+      <a href="eventi.html" class="mnav">Eventi</a>
+      <a href="feste.html" class="mnav">Feste Private</a>
+      <a href="#servizi" class="mnav">Servizi</a>
+      <a href="#foto" class="mnav">Galleria</a>
+      <a href="#contatti" class="mnav">Contatti</a>
+    </div>
+  </div>
+
+  <main>
+    <!-- HERO -->
+    <section class="hero">
+      <div class="container">
+        <div class="hero-grid">
+          <div class="hero-card">
+            <div class="hero-media">
+              <img src="home.jpg" alt="Vista del lido Ke’e Beach con piscina e area relax" loading="eager">
+              <div class="hero-badge"><span class="aperto"></span>Aperto</div>
+            </div>
+            <div class="hero-content">
+              <div class="kicker">Stabilimento • Ristorante • Feste private</div>
+            <h2 class="title">Ke'e beach la spiaggia </h2>
+              <p class="subtitle">
+                “Di fronte al mare, la felicità è un’idea semplice.”
+              </p>
+            </div>
+          </div>
+
+          <!-- INFO RAPIDE: pulita + aggiunta Instagram/Facebook + descrizione sotto -->
+          <div class="hero-card">
+            <div class="hero-content">
+              <h2 class="title" style="font-size:22px;margin-top:0;">Info rapide</h2>
+              <ul class="list">
+                <li><strong>Indirizzo:</strong> Via Lago Trasimeno, 70 – Pontecagnano Faiano (SA)</li>
+                <li><strong>Telefono:</strong> +39 089 934 0587</li>
+                <li><strong>Tel. Spiaggia:</strong> +39 327 784 5123</li>
+                <li><strong>Tel. Eventi:</strong> +39 328 847 4930</li>
+                <li><strong>Email:</strong> info@keebeach.it</li>
+                <li><strong>Email Eventi:</strong> eventi@keebeach.it</li>
+                <li><strong>Fascia prezzo:</strong> €€</li>
+              </ul>
+
+              <div class="info-links" aria-label="Social e link">
+                <a class="btn btn-ghost" href="https://www.instagram.com/kee_beach/" target="_blank" rel="noopener" style="background: linear-gradient(135deg, var(--yellow), #FFB800)">Instagram</a>
+                <a class="btn btn-ghost" href="https://www.facebook.com/keebeachlaspiaggia/?locale=it_IT" target="_blank" rel="noopener" style="background: linear-gradient(135deg, var(--yellow), #FFB800)">Facebook</a>
+                <a class="btn btn-ghost" href="https://l.facebook.com/l.php?u=https%3A%2F%2Ftiktok.com%2F%40keebeachlaspiaggia&h=AT3_KvtsMIUB8tpWFbflpllMSyJmQwMe2j5cH-aADcfmaTr4sufPOfPsP3ctDVjP-JmSjEs1IKjsjKIixM25vBLC-WtYq9JkK8HX3-1bHvvM8fsbjJAFxUM47k85NetUEPFhvsl_v3hwBs0wAHn7Kg" target="_blank" rel="noopener" style="background: linear-gradient(135deg, var(--yellow), #FFB800)">TikTok</a>
+                <a class="btn btn-ghost" href="https://l.facebook.com/l.php?u=https%3A%2F%2Fx.com%2Fkee_beach&h=AT2HV-d2Il0BaZQk4x97wMRT6Jfqg8dyNW6WlEJm_rHytkXTThN0dUabBeAGVPZXhcteQe2K5jl7qoq3omP_HXOluvGQ2mtoZsYyT-WHCK8ByAoFQfmsnhEDobpMUmKZA25eZ6-B7Sf_4ymdfLd3xQ" target="_blank" rel="noopener" style="background: linear-gradient(135deg, var(--yellow), #FFB800)">X / Twitter</a>
+              </div>
+                
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section id="foto">
+      <div class="container">
+        
+
+        <div class="carousel" aria-label="Carosello foto">
+          <div class="carousel-track" id="track">
+            <!-- Cambia/aggiungi immagini qui -->
+            <div class="carousel-slide"><img src="homefoto/home (1).jpg" alt="Ke’e Beach - panorama"></div>
+            <div class="carousel-slide"><img src="homefoto/home (2).jpg" alt="Ke’e Beach - eventi e ambienti"></div>
+            <div class="carousel-slide"><img src="homefoto/home (3).jpg" alt="Ke’e Beach - eventi e ambienti"></div>
+            <div class="carousel-slide"><img src="homefoto/home (4).jpg" alt="Ke’e Beach - eventi e ambienti"></div>
+            <div class="carousel-slide"><img src="homefoto/home (5).jpg" alt="Ke’e Beach - eventi e ambienti"></div>
+
+        </div>
+
+          <div class="carousel-controls">
+            <button class="carbtn" id="prev" aria-label="Foto precedente">‹</button>
+            <button class="carbtn" id="next" aria-label="Foto successiva">›</button>
+          </div>
+        </div>
+
+        <div class="dots" id="dots" aria-label="Indicatori carosello"></div>
+      </div>
+    </section>
+
+    <!-- CONTATTI  #contatti -->
+    <section id="contatti">
+      <div class="container">
+        <div class="section-head">
+          <div>
+            <h2>Contatti</h2>
+          </div>
+        </div>
+
+        <div class="contacts-grid">
+          <!-- 1) Prenota ombrellone -->
+          <div class="contact-card">
+            <h3>SPIAGGIA</h3>
+            <p>Prenota il tuo ombrellone.</p>
+            <div class="stack">
+              <a class="btn btn-primary" href="https://widget.spiagge.it/stabilimenti-balneari/prenotazione/it-sa-84098-kee-beach/insertPeriod" target="_blank" rel="noopener" style="align-items: center;">Prenota spiaggia</a>
+            </div>
+          </div>
+
+          <!-- 2) Prenota tavolo ristorante -->
+          <div class="contact-card">
+            <h3>RISTORANTE A PRANZO</h3>
+            <p>Prenota il tuo tavolo.</p>
+            <div class="stack">
+              <a class="btn btn-primary" style="background:  #FFB800; " href="tel:3288474930">Chiama</a>
+              
+              <a class="btn btn-primary" style="background: #FFB800;" onclick="openWhatsApp('PRENOTAZIONE TAVOLO A PRANZO: ')"> WhatsApp </a>
+              <script>
+                const WHATSAPP_NUMBER = "393288474930"; // SOLO CIFRE
+
+
+                function openWhatsApp(message){
+                  const text = encodeURIComponent(message);
+                  const waMe = `https://wa.me/${393288474930}?text=${text}`;
+                  const scheme = `whatsapp://send?phone=${393288474930}&text=${text}`;
+
+                  // tenta app (mobile), poi fallback web
+                  window.location.href = scheme;
+                  setTimeout(() => window.open(waMe, "_blank", "noopener"), 400);
+                }
+              </script>
+
+            </div>
+          </div>
+
+          <!-- 3) Eventi / feste -->
+          <div class="contact-card" >
+            <h3>EVENTI</h3>
+            <p>Serate in piscina, serate con musica live e aperitivi.</p>
+            <div class="stack">
+              <a class="btn btn-primary" style="background: #ed1d23; " href="tel:3288474930">Chiama</a>
+              
+              <a class="btn btn-primary"  style="background: #ed1d23;" onclick="openWhatsApp('EVENTI: ')"> WhatsApp </a>
+              <script>
+                const WHATSAPP_NUMBER = "393288474930"; // SOLO CIFRE
+
+                function openWhatsApp(message){
+                  const text = encodeURIComponent(message);
+                  const waMe = `https://wa.me/${393288474930}?text=${text}`;
+                  const scheme = `whatsapp://send?phone=${393288474930}&text=${text}`;
+
+                  // tenta app (mobile), poi fallback web
+                  window.location.href = scheme;
+                  setTimeout(() => window.open(waMe, "_blank", "noopener"), 400);
+                }
+              </script>            </div>
+          </div>
+
+          <div class="contact-card">
+            <h3>FESTE PRIVATE</h3>
+            <p>Organizza la tua festa al Ke'e Beach.</p>
+            <div class="stack">
+              <a class="btn btn-primary" style="background: #7ac7bd;" href="tel:3288474930">Chiama</a>
+
+              <a class="btn btn-primary" style="background: #7ac7bd;" onclick="openWhatsApp('FESTE PRIVATE: ')"> WhatsApp </a>
+              <script>
+                const WHATSAPP_NUMBER = "393288474930"; // SOLO CIFRE
+
+                function openWhatsApp(message){
+                  const text = encodeURIComponent(message);
+                  const waMe = `https://wa.me/${393288474930}?text=${text}`;
+                  const scheme = `whatsapp://send?phone=${393288474930}&text=${text}`;
+
+                  // tenta app (mobile), poi fallback web
+                  window.location.href = scheme;
+                  setTimeout(() => window.open(waMe, "_blank", "noopener"), 400);
+                }
+              </script>            </div>
+          </div>
+
+          <!-- 4) Come arrivare -->
+          <div class="contact-card">
+            <h3>COME ARRIVARE</h3>
+            <p>Apri la mappa già pronta.</p>
+            <div class="stack">
+              <a class="btn btn-primary" style="background: #461910;" href="https://www.google.com/maps/search/?api=1&query=Via%20Lago%20Trasimeno%2C%2070%2C%20Pontecagnano%2C%20Italy" target="_blank" rel="noopener">Google Maps</a>
+            </div>
+          </div>
+        </div>
+
+        
+      </div>
+    </section>
+
+    <!-- SERVIZI (aggiornati) -->
+    <section id="servizi">
+      <div class="container">
+        <div class="section-head">
+          <div>
+            <h2>Servizi</h2>
+            <p>Stabilimento e attività.</p>
+          </div>
+        </div>
+
+        <div class="grid-2">
+          <div class="card">
+            <h3 style="margin:0 0 10px;">Stabilimento balneare</h3>
+            <ul class="list">
+              <li>Spiaggia attrezzata (ombrelloni e lettini)</li>
+              <li>Piscina biodesign</li>
+              <li>Bar e Cocktail</li>
+              <li>Area bambini con giostre</li>
+              <li>Campi da gioco: pallavolo, calcio, calcio tennis</li>
+              <li>Ping pong</li>
+              <li>Accessi comodi</li>
+            </ul>
+          </div>
+          <div class="card">
+            <h3 style="margin:0 0 10px;">Feste ed eventi</h3>
+            <ul class="list">
+              <li>Feste private</li>
+              <li>Feste in piscina</li>
+              <li>Serate a tema e musica / DJ set</li>
+              <li>Supporto prenotazioni e organizzazione</li>
+            </ul>
+            <p class="small" style="margin-bottom:0;">Per dettagli e date: vai alla pagina Eventi.</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- RISTORANTE: ora link a pagina dedicata 
+    <section>
+      <div class="container">
+        <div class="section-head">
+          <div>
+            <h2>Ristorante sul mare</h2>
+            <p>Pagina dedicata con contatti tavolo ed eventi con ristorazione.</p>
+          </div>
+        </div>
+
+        <div class="card" style="display:flex; flex-wrap:wrap; align-items:center; justify-content:space-between; gap:12px;">
+          <div>
+            <strong>Vai alla pagina Ristorante</strong>
+            <p class="small" style="margin:8px 0 0;">Qui metterai descrizioni, menù, foto, prenotazioni tavolo e feste con ristorazione.</p>
+          </div>
+          <a class="btn btn-primary" href="ristorante.html">Apri Ristorante</a>
+        </div>
+      </div>
+    </section>
+
+    <!-- EVENTI: ora link a pagina dedicata 
+    <section>
+      <div class="container">
+        <div class="section-head">
+          <div>
+            <h2>Eventi</h2>
+            <p>Pagina dedicata (eventi fissi + evento più vicino).</p>
+          </div>
+        </div>
+
+        <div class="card" style="display:flex; flex-wrap:wrap; align-items:center; justify-content:space-between; gap:12px;">
+          <div>
+            <strong>Vai alla pagina Eventi</strong>
+            <p class="small" style="margin:8px 0 0;">Qui trovi evento più vicino + Venerdì/Sabato/Domenica, e poi aggiungi eventi speciali quando vuoi.</p>
+          </div>
+          <a class="btn btn-primary" href="eventi.html">Apri Eventi</a>
+        </div>
+      </div>
+    </section>-->
+
+    <!-- FOTO: carosello centrale -->
+    
+  </main>
+
+  <footer>
+    <div class="container">
+      <div class="footer-center">
+        <img src="logo.png" alt="Ke’e Beach" class="logo-img" >
+        <div style="font-weight:900;">Ke’e Beach – la spiaggia</div>
+        <div class="small" style="margin:0;">
+          © <span id="year"></span> Ke’e Beach. Tutti i diritti riservati.
+        </div>
+        <button class="to-top" id="toTop" aria-label="Torna su">Torna su</button>
+      </div>
+    </div>
+  </footer>
+
+  <script>
+    // Anno
+    document.getElementById("year").textContent = new Date().getFullYear();
+
+    // Drawer mobile
+    const drawer = document.getElementById("drawer");
+    const openMenu = document.getElementById("openMenu");
+    const closeMenu = document.getElementById("closeMenu");
+
+    function setDrawer(open){
+      drawer.classList.toggle("open", open);
+      drawer.setAttribute("aria-hidden", open ? "false" : "true");
+      document.body.style.overflow = open ? "hidden" : "";
+    }
+    openMenu?.addEventListener("click", () => setDrawer(true));
+    closeMenu?.addEventListener("click", () => setDrawer(false));
+    drawer?.addEventListener("click", (e) => { if(e.target === drawer) setDrawer(false); });
+    document.querySelectorAll(".mnav").forEach(a => a.addEventListener("click", () => setDrawer(false)));
+
+    // Torna su
+    document.getElementById("toTop").addEventListener("click", () => {
+      window.scrollTo({ top: 0, behavior: "smooth" });
+    });
+
+    // Carosello
+    const track = document.getElementById("track");
+    const slides = Array.from(track.children);
+    const prev = document.getElementById("prev");
+    const next = document.getElementById("next");
+    const dotsWrap = document.getElementById("dots");
+    let idx = 0;
+
+    function buildDots(){
+      dotsWrap.innerHTML = "";
+      slides.forEach((_, i) => {
+        const b = document.createElement("button");
+        b.className = "dotbtn" + (i === idx ? " active" : "");
+        b.setAttribute("aria-label", "Vai alla foto " + (i+1));
+        b.addEventListener("click", () => { idx = i; render(); });
+        dotsWrap.appendChild(b);
+      });
+    }
+
+    function render(){
+      track.style.transform = "translateX(" + (-idx * 100) + "%)";
+      Array.from(dotsWrap.children).forEach((d,i) => d.classList.toggle("active", i === idx));
+    }
+
+    prev.addEventListener("click", () => { idx = (idx - 1 + slides.length) % slides.length; render(); });
+    next.addEventListener("click", () => { idx = (idx + 1) % slides.length; render(); });
+
+    // Swipe (telefono)
+    let startX = 0, isDown = false;
+    track.addEventListener("pointerdown", (e) => { isDown = true; startX = e.clientX; });
+    track.addEventListener("pointerup", (e) => {
+      if(!isDown) return;
+      const dx = e.clientX - startX;
+      if(Math.abs(dx) > 40){
+        if(dx < 0) idx = (idx + 1) % slides.length;
+        else idx = (idx - 1 + slides.length) % slides.length;
+        render();
+      }
+      isDown = false;
+    });
+
+    buildDots();
+    render();
+  </script>
+</body>
+</html>
